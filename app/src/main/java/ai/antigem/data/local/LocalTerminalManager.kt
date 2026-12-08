@@ -279,6 +279,8 @@ class LocalPtySession(
                 envMap["COLUMNS"] = "$safeCols"
                 envMap["LINES"] = "$safeRows"
                 envMap["PS1"] = "$ "
+                // terminal sessions also start the agent CLIs (through the Go bridge), so this is the main injection point
+                ai.antigem.data.proxy.ProxyEnv.apply(ai.antigem.data.proxy.ProxyFeature.activeConfig(), true, envMap)
 
                 val envList = envMap.map { "${it.key}=${it.value}" }.toTypedArray()
 
