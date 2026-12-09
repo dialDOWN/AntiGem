@@ -1,0 +1,45 @@
+name: Kotlin checks
+
+# The Android SDK on GitHub's ubuntu runners is enough for a debug compile; release builds stay out of CI here.
+on:
+  pull_request:
+    branches:
+      - standalone
+  push:
+    branches:
+      - standalone
+      - 'feat/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # settings.gradle.kts includes :termux-am (the `am` command's Java code), built from this submodule
+      - name: Fetch the termux-am submodule
+        run: git submodule update --init --depth 1 termux-am
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: 'agy_ide_bridge/go.mod'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Compile debug Kotlin and run unit tests
+        run: |
+          chmod +x gradlew
+          ./gradlew compileDebugKotlin testDebugUnitTest --no-daemon
