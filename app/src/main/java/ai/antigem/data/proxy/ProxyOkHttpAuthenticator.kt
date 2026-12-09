@@ -16,7 +16,7 @@ object ProxyOkHttpAuthenticator : Authenticator {
             ?: return null
         if (response.request.header("Proxy-Authorization") != null) return null // never loop on a rejected password
         // The route must really go through our proxy: a redirect must not carry these credentials to any other host.
-        val proxyHost = (route?.proxy?.address() as? InetSocketAddress)?.hostString ?: return null
+        val proxyHost = (route?.proxy()?.address() as? InetSocketAddress)?.hostString ?: return null
         if (proxyHost != config.host.removePrefix("[").removeSuffix("]")) return null
         val basic = Base64.encodeToString("${config.user}:${config.password}".toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
         return response.request.newBuilder().header("Proxy-Authorization", "Basic $basic").build()

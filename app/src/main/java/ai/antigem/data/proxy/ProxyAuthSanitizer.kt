@@ -13,7 +13,7 @@ object ProxyAuthSanitizer : Interceptor {
         val request = chain.request()
         if (request.header("Proxy-Authorization") == null) return chain.proceed(request)
         val config = ProxyFeature.activeConfig()?.takeIf { it.kind == ProxyKind.HTTP }
-        val proxyHost = (chain.connection()?.route?.proxy?.address() as? InetSocketAddress)?.hostString
+        val proxyHost = (chain.connection()?.route()?.proxy?.address() as? InetSocketAddress)?.hostString
         val allowed = config != null && proxyHost == config.host.removePrefix("[").removeSuffix("]")
         return chain.proceed(
             if (allowed) request else request.newBuilder().removeHeader("Proxy-Authorization").build()
