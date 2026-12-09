@@ -23,6 +23,9 @@ object LocalDirectProxySelector : ProxySelector() {
     override fun select(uri: URI?): List<Proxy> {
         val host = uri?.host?.removePrefix("[")?.removeSuffix("]")
         if (host != null && isLocalAddress(host)) return direct
+        // Settings → Proxy: the user's HTTP/SOCKS5 proxy, if the switch is on. Local addresses stay direct above.
+        val chosen = ai.antigem.data.proxy.ProxyFeature.proxyFor(uri)
+        if (chosen != null) return listOf(chosen)
         val system = getDefault()
         if (system == null || system === this) return direct
         return system.select(uri)

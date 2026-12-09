@@ -182,6 +182,7 @@ enum class SettingsSection(private val titleText: () -> String, private val subt
     ADB_CONNECT({ L.settings.dialog.adbConnect }, { L.settings.dialog.shellAccessToThisPhoneThrough }),
     ANDROID_AUTOMATION({ L.settings.dialog.androidAutomation }, { L.settings.dialog.letAiAgentsSeeAndControl }),
     NETWORK_INTERCEPTOR({ L.settings.dialog.networkInterceptor }, { L.settings.dialog.networkInterceptorSubtitle }),
+    PROXY({ L.settings.dialog.proxy }, { L.settings.dialog.proxySubtitle }),
     REA({ L.settings.dialog.reaReverseEngineering }, { L.settings.dialog.letAgentsAnalyzeApksFlutterReact }),
     REA_GROUPS({ L.settings.dialog.reaToolGroups }, { L.settings.dialog.whichReaToolsEachReaMcp }),
     ANDROID_DEV({ L.settings.dialog.androidDevelopment }, { L.settings.dialog.buildKotlinComposeFlutterAndReact }),
@@ -1140,6 +1141,10 @@ fun SettingsDialog(
                         cardBg = cardBg,
                         cardBorder = cardBorder
                     )
+                    SettingsSection.PROXY -> ProxySettingsScreen(
+                        cardBg = cardBg,
+                        cardBorder = cardBorder
+                    )
                     SettingsSection.TERMUX_SUPPORT -> TermuxSupportMenu(
                         cardBg = cardBg,
                         onNavigate = { currentSection = it }
@@ -1405,6 +1410,7 @@ private fun MainSettingsMenu(
                 deviceTools.adb,
                 deviceTools.automation,
                 row(SettingsSection.NETWORK_INTERCEPTOR, Icons.Outlined.NetworkCheck, c.accentTeal),
+                row(SettingsSection.PROXY, Icons.Outlined.Public, c.accentTeal),
                 reaRow,
                 androidDevRow,
                 // Termux:API and X11, used by the Termux packages in the terminal; with the Ubuntu chroot only X11

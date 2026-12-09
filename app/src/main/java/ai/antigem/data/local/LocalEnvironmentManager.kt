@@ -2552,6 +2552,7 @@ All files created here persist inside the application.
         if (customEnv != null) {
             env.putAll(customEnv)
         }
+        ai.antigem.data.proxy.ProxyEnv.apply(ai.antigem.data.proxy.ProxyFeature.activeConfig(), true, env)
 
         val shellBinary = if (context != null) {
             val localBash = File(getBinDir(context), "bash")
@@ -2735,6 +2736,7 @@ All files created here persist inside the application.
         env["TERM"] = "xterm-256color"
         env["COLORTERM"] = "truecolor"
         env["LANG"] = "en_US.UTF-8"
+        ai.antigem.data.proxy.ProxyEnv.apply(ai.antigem.data.proxy.ProxyFeature.activeConfig(), true, env)
 
         pb.redirectErrorStream(true)
         // a failed start (e.g. the home folder deleted meanwhile) is shown in the log, not thrown at the caller
@@ -2808,6 +2810,7 @@ All files created here persist inside the application.
         env["TERM"] = "xterm-256color"
         env["COLORTERM"] = "truecolor"
         env["LANG"] = "en_US.UTF-8"
+        ai.antigem.data.proxy.ProxyEnv.apply(ai.antigem.data.proxy.ProxyFeature.activeConfig(), true, env)
 
         pb.redirectErrorStream(true)
         // a failed start (e.g. the home folder deleted meanwhile) is shown in the log, not thrown at the caller

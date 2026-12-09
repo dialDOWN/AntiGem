@@ -131,7 +131,7 @@ class BrowserExtensionManager private constructor() {
     private var packaged = false
     var lastError by androidx.compose.runtime.mutableStateOf<String?>(null)
         private set
-    private val http = OkHttpClient.Builder().proxySelector(ai.antigem.data.remote.core.LocalDirectProxySelector).readTimeout(210, TimeUnit.SECONDS).connectTimeout(3, TimeUnit.SECONDS).build()
+    private val http = OkHttpClient.Builder().proxySelector(ai.antigem.data.remote.core.LocalDirectProxySelector).proxyAuthenticator(ai.antigem.data.proxy.ProxyOkHttpAuthenticator).addNetworkInterceptor(ai.antigem.data.proxy.ProxyAuthSanitizer).readTimeout(210, TimeUnit.SECONDS).connectTimeout(3, TimeUnit.SECONDS).build()
 
     fun runtimeFile(context: Context) = File(context.filesDir, "browser-runtime/extension-host.mjs")
     fun hostPort() = ai.antigem.data.remote.AndroidLocalBridgeServer.DEFAULT_PORT + 100
@@ -236,6 +236,7 @@ class BrowserExtensionManager private constructor() {
                 "PATH" to "${LocalEnvironmentManager.getBinDir(context).absolutePath}:/system/bin",
                 "TMPDIR" to LocalEnvironmentManager.getTmpDir(context).absolutePath,
                 "AGY_PARENT_PID" to android.os.Process.myPid().toString()))
+            ai.antigem.data.proxy.ProxyEnv.apply(ai.antigem.data.proxy.ProxyFeature.activeConfig(), true, builder.environment())
             // Everything the host prints, plus its exit code, goes to ~/extension-host.log so a failing phone can be diagnosed.
             val logFile = File(LocalEnvironmentManager.getHomeDir(context), "extension-host.log")
             synchronized(hostTail) { hostTail.clear() }

@@ -170,6 +170,7 @@ private fun topIcon(section: SettingsSection): Pair<ImageVector, Color> {
         SettingsSection.SLASH_COMMANDS -> Icons.Outlined.Bolt to c.warning
         SettingsSection.TERMINAL -> Icons.Outlined.Terminal to c.accentIndigo
         SettingsSection.NETWORK_INTERCEPTOR -> Icons.Outlined.NetworkCheck to c.accentTeal
+        SettingsSection.PROXY -> Icons.Outlined.Public to c.accentTeal
         SettingsSection.BACKUPS -> Icons.Outlined.Backup to c.info
         SettingsSection.DATA_PROTECTION -> Icons.Outlined.Security to c.success
         SettingsSection.PROJECT_CHECKPOINTS -> Icons.Outlined.History to c.info

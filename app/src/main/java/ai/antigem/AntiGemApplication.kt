@@ -22,7 +22,7 @@ class AntiGemApplication : Application(), coil.ImageLoaderFactory, androidx.work
      * default client does not send. Only requests to the bridge address get it.
      */
     override fun newImageLoader(): coil.ImageLoader {
-        val client = okhttp3.OkHttpClient.Builder().proxySelector(ai.antigem.data.remote.core.LocalDirectProxySelector)
+        val client = okhttp3.OkHttpClient.Builder().proxySelector(ai.antigem.data.remote.core.LocalDirectProxySelector).proxyAuthenticator(ai.antigem.data.proxy.ProxyOkHttpAuthenticator).addNetworkInterceptor(ai.antigem.data.proxy.ProxyAuthSanitizer)
             .addInterceptor { chain ->
                 val req = chain.request()
                 val bridge = ai.antigem.data.preferences.AuthPreferences.currentBridgeHttpUrl.toHttpUrlOrNull()
@@ -97,6 +97,8 @@ class AntiGemApplication : Application(), coil.ImageLoaderFactory, androidx.work
         if (ai.antigem.crash.CrashHandler.isCrashProcess(this)) return
         // loads the saved server addresses, Remote mode and the SSH key into memory before anything connects
         ai.antigem.data.preferences.AuthPreferences(this)
+        // Settings → Proxy: load the saved switch before any client or process launcher asks for a proxy
+        ai.antigem.data.proxy.ProxyFeature.init(this)
         // whether replies show their cost (Settings → Appearance), from the prefs file just read
         ai.antigem.data.preferences.ReplyCostSetting.init(this)
         // how the app talks to the Antigravity hub: gRPC, or its WebSocket once gRPC is gone (saved mode, default AUTO)
